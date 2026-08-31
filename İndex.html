@@ -1,211 +1,185 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Araç İletişim Kartı</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-    body {
-      background-color: #0d0d0d;
-      color: #ffffff;
-      display: flex;
-      justify-content: center;
-      padding: 20px 12px;
-    }
-    .card {
-      width: 100%;
-      max-width: 400px;
-      background: #171717;
-      border-radius: 28px;
-      padding: 24px 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      border: 1px solid #262626;
-    }
-    .header {
-      text-align: center;
-      margin-bottom: 20px;
-    }
-    .header h1 {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: -0.5px;
-    }
-    .header p {
-      color: #a3a3a3;
-      font-size: 14px;
-      margin-top: 4px;
-    }
-    .car-img-box {
-      width: 100%;
-      height: 190px;
-      background: #0f0f0f;
-      border-radius: 20px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-      margin-bottom: 16px;
-      border: 1px solid #222;
-    }
-    .car-img-box img {
-      width: 90%;
-      height: auto;
-      object-fit: contain;
-    }
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-bottom: 16px;
-    }
-    .info-box {
-      background: #1f1f1f;
-      padding: 12px 14px;
-      border-radius: 16px;
-      border: 1px solid #2c2c2c;
-    }
-    .info-label {
-      font-size: 11px;
-      text-transform: uppercase;
-      color: #d97706;
-      font-weight: 600;
-      letter-spacing: 0.5px;
-    }
-    .info-val {
-      font-size: 15px;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-    .action-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr 1fr;
-      gap: 10px;
-      margin-bottom: 24px;
-    }
-    .action-btn {
-      background: #1f1f1f;
-      border: 1px solid #2c2c2c;
-      border-radius: 16px;
-      padding: 14px 6px;
-      text-align: center;
-      text-decoration: none;
-      color: #ffffff;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 6px;
-      transition: background 0.2s;
-    }
-    .action-btn:hover {
-      background: #292929;
-    }
-    .action-btn i {
-      font-size: 20px;
-    }
-    .btn-title {
-      font-size: 13px;
-      font-weight: 700;
-    }
-    .btn-sub {
-      font-size: 9px;
-      color: #888;
-    }
-    .section-title {
-      color: #d97706;
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 12px;
-    }
-    .msg-list {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .msg-btn {
-      background: #1f1f1f;
-      border: 1px solid #2c2c2c;
-      border-radius: 14px;
-      padding: 14px 16px;
-      color: #eaeaea;
-      text-decoration: none;
-      font-size: 13px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      line-height: 1.4;
-    }
-    .msg-btn:hover {
-      background: #292929;
-    }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renault Fluence - İletişim</title>
+    <style>
+        body {
+            background-color: #0b0b0b;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .container {
+            max-width: 400px;
+            width: 100%;
+            text-align: center;
+        }
+        h1 {
+            font-size: 26px;
+            margin-bottom: 2px;
+            font-weight: 700;
+        }
+        .subtitle {
+            color: #b0b0b0;
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+        .car-card {
+            background: #141414;
+            border: 1px solid #262626;
+            border-radius: 16px;
+            padding: 12px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.5);
+        }
+        .car-img {
+            width: 100%;
+            border-radius: 10px;
+            object-fit: cover;
+            display: block;
+        }
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+        .info-box {
+            background: #141414;
+            border: 1px solid #262626;
+            border-radius: 14px;
+            padding: 14px;
+            text-align: left;
+        }
+        .info-box span {
+            display: block;
+            font-size: 11px;
+            color: #d4a373;
+            margin-bottom: 4px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .info-box strong {
+            font-size: 15px;
+        }
+        .action-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+        .action-btn {
+            background: #141414;
+            border: 1px solid #d4a373;
+            border-radius: 14px;
+            padding: 14px 2px;
+            color: #fff;
+            text-decoration: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 11px;
+            font-weight: bold;
+        }
+        .action-btn .icon {
+            font-size: 18px;
+            margin-bottom: 4px;
+        }
+        .action-btn span {
+            font-size: 9px;
+            color: #999;
+            margin-top: 3px;
+            font-weight: normal;
+        }
+        .section-title {
+            text-align: left;
+            font-size: 13px;
+            color: #d4a373;
+            margin-bottom: 10px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+        .preset-btn {
+            background: #141414;
+            border: 1px solid #262626;
+            border-radius: 12px;
+            padding: 14px;
+            color: #fff;
+            width: 100%;
+            text-align: left;
+            margin-bottom: 10px;
+            font-size: 13px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+    </style>
 </head>
 <body>
 
-  <div class="card">
-    <div class="header">
-      <h1>Renault Fluence</h1>
-      <p>1.5 dCi EDC</p>
-    </div>
+<div class="container">
+    <h1>Renault Fluence</h1>
+    <div class="subtitle">1.5 dCi</div>
 
-    <div class="car-img-box">
-      <!-- Dilersen kendi aracının fotoğraf linkini buraya ekleyebilirsin -->
-      <img src="https://pngimg.com/d/renault_PNG24.png" alt="Renault Fluence">
+    <div class="car-card">
+        <img src="https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80" alt="Renault Fluence" class="car-img">
     </div>
 
     <div class="info-grid">
-      <div class="info-box">
-        <div class="info-label">Renk</div>
-        <div class="info-val">Beyaz</div>
-      </div>
-      <div class="info-box">
-        <div class="info-label">Plaka</div>
-        <div class="info-val">Plakanızı Yazın</div>
-      </div>
+        <div class="info-box">
+            <span>RENK</span>
+            <strong>Gri</strong>
+        </div>
+        <div class="info-box">
+            <span>İLETİŞİM</span>
+            <strong>0533 027 4872</strong>
+        </div>
     </div>
 
     <div class="action-grid">
-      <a href="tel:+905330274872" class="action-btn">
-        <i class="fa-solid fa-phone" style="color: #ef4444;"></i>
-        <span class="btn-title">ARA</span>
-        <span class="btn-sub">0533 027 48 72</span>
-      </a>
-      <a href="sms:+905330274872" class="action-btn">
-        <i class="fa-solid fa-comment-sms" style="color: #eab308;"></i>
-        <span class="btn-title">SMS</span>
-        <span class="btn-sub">0533 027 48 72</span>
-      </a>
-      <a href="https://wa.me/905330274872?text=Merhaba%20aracınızla%20ilgili%20ulaşıyorum." class="action-btn">
-        <i class="fa-brands fa-whatsapp" style="color: #22c55e;"></i>
-        <span class="btn-title">WHATSAPP</span>
-        <span class="btn-sub">0533 027 48 72</span>
-      </a>
+        <a href="tel:05330274872" class="action-btn">
+            <div class="icon">📞</div>
+            ARA
+            <span>0533 027 4872</span>
+        </a>
+        <a href="sms:05330274872" class="action-btn">
+            <div class="icon">✉️</div>
+            SMS
+            <span>0533 027 4872</span>
+        </a>
+        <a href="https://wa.me/905330274872" class="action-btn">
+            <div class="icon">💬</div>
+            WHATSAPP
+            <span>0533 027 4872</span>
+        </a>
     </div>
 
-    <div class="section-title">Hazır Mesajlar</div>
-    <div class="msg-list">
-      <a href="https://wa.me/905330274872?text=Merhaba%2C%20aracınızın%20önünde%2Farkasında%20kaldım.%20Rica%20etsem%20aracınızı%20çekebilir%20misiniz%3F" class="msg-btn">
-        <span>🚗</span>
-        <span>Aracınızın önünde/arkasında kaldım.</span>
-      </a>
-      <a href="https://wa.me/905330274872?text=Merhaba%2C%20aracınızla%20ilgili%20size%20ulaşmam%20gerekiyor." class="msg-btn">
-        <span>📋</span>
-        <span>Aracınızla ilgili size ulaşmam gerekiyor.</span>
-      </a>
-      <a href="https://wa.me/905330274872?text=Merhaba%2C%20aracınızın%20camı%2Fkapısı%2Fışığı%20açık%20kalmış." class="msg-btn">
-        <span>🔒</span>
-        <span>Aracınız açık kalmış (Cam/Kapı/Far).</span>
-      </a>
-    </div>
-  </div>
+    <div class="section-title">HAZIR MESAJLAR</div>
+    
+    <button class="preset-btn" onclick="sendWhatsApp('Aracınızın önünde/arkasında kaldım.')">
+        🚗 Aracınızın önünde/arkasında kaldım.
+    </button>
+    <button class="preset-btn" onclick="sendWhatsApp('Aracınızla ilgili size ulaşmam gerekiyor.')">
+        ⚠️ Aracınızla ilgili size ulaşmam gerekiyor.
+    </button>
+    <button class="preset-btn" onclick="sendWhatsApp('Aracınız açık kalmış.')">
+        🔒 Aracınız açık kalmış.
+    </button>
+</div>
+
+<script>
+    function sendWhatsApp(message) {
+        const url = `https://wa.me/905330274872?text=${encodeURIComponent(message)}`;
+        window.location.href = url;
+    }
+</script>
 
 </body>
 </html>
